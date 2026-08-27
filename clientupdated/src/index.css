@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --color-ink: #16150F;
+  --color-ink-soft: #57544A;
+  --color-ink-faint: #918C7E;
+  --color-paper: #FBF9F5;
+  --color-paper-alt: #F1EDE3;
+  --color-surface: #FFFFFF;
+
+  --color-ember: #FF4E1F;
+  --color-ember-deep: #C9350D;
+  --color-gold: #F2A93B;
+  --color-moss: #1F5443;
+  --color-moss-soft: #E6EEE9;
+
+  --shadow-card: 0 8px 22px -14px rgba(22,21,15,0.35);
+  --shadow-lifted: 0 24px 60px -24px rgba(22,21,15,0.28);
+  --shadow-ember: 0 18px 40px -16px rgba(255,78,31,0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+/* soft scroll-reveal used across sections */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,.8,.24,1), transform .7s cubic-bezier(.16,.8,.24,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* prose styling for blog post body content */
+.blog-prose p { margin-bottom: 1.25em; color: var(--color-ink-soft); line-height: 1.8; }
+.blog-prose h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; margin-top: 2em; margin-bottom: 0.6em; color: var(--color-ink); }
+.blog-prose h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin-top: 1.6em; margin-bottom: 0.5em; color: var(--color-ink); }
+.blog-prose ul { list-style: disc; padding-left: 1.4em; margin-bottom: 1.25em; color: var(--color-ink-soft); }
+.blog-prose ol { list-style: decimal; padding-left: 1.4em; margin-bottom: 1.25em; color: var(--color-ink-soft); }
+.blog-prose li { margin-bottom: 0.4em; }
+.blog-prose blockquote { border-left: 3px solid var(--color-ember, #C9350D); padding-left: 1em; margin: 1.5em 0; font-style: italic; color: var(--color-ink-soft); }
+.blog-prose img { max-width: 100%; border-radius: 16px; margin: 1.5em 0; }
+.blog-prose a { color: var(--color-ember, #C9350D); text-decoration: underline; }
+.blog-prose strong { font-weight: 700; color: var(--color-ink); }
